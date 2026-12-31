@@ -1,0 +1,10 @@
+# Column types for projects.json. The icon names one of the template's
+# pixel icons — see components/pixel-icon.html for the full set.
+fields:
+    name: { type: text }
+    year: { type: text }
+    description: { type: textarea }
+    url: { type: url }
+    urlLabel: { type: text }
+    demo: { type: url }
+    demoLabel: { type: text }

@@ -1,0 +1,56 @@
+[
+    {
+        "name": "tokensmith",
+        "year": "2026",
+        "description": "A design-token compiler — one JSON source of truth out to CSS variables, Tailwind themes, and Figma.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "#",
+        "demoLabel": "Docs"
+    },
+    {
+        "name": "specimen",
+        "year": "2025",
+        "description": "A type-specimen playground. Paste any Google Font pair and see it set as a real article, not a pangram.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "#",
+        "demoLabel": "Try it"
+    },
+    {
+        "name": "inkwell",
+        "year": "2025",
+        "description": "The 90-line static site generator this blog runs on. Markdown in, HTML out, nothing else.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "",
+        "demoLabel": ""
+    },
+    {
+        "name": "termclock",
+        "year": "2024",
+        "description": "A flip clock for your terminal. Pomodoro mode, world clocks, and exactly zero configuration files.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "",
+        "demoLabel": ""
+    },
+    {
+        "name": "keymap",
+        "year": "2024",
+        "description": "Visualize and print custom mechanical keyboard layouts. Made for my split ergo board, works with any QMK config.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "#",
+        "demoLabel": "Demo"
+    },
+    {
+        "name": "contactsheet",
+        "year": "2023",
+        "description": "Turns a folder of film scans into a quiet little gallery site — captions from EXIF, grain intact.",
+        "url": "https://github.com",
+        "urlLabel": "Source",
+        "demo": "#",
+        "demoLabel": "Gallery"
+    }
+]

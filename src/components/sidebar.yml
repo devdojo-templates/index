@@ -1,0 +1,138 @@
+# The visual editor's contract for components/sidebar.html — these
+# fields surface under the Layout tab. Field names are camelCase, matching
+# the props they fill. Repeater rows live in site.json (see source keys).
+title: Sidebar
+description: The floating identity card — avatar, name, bio, navigation, connect links, and the status block
+fields:
+    name:
+        type: text
+        label: Your name
+        default: "Alex Morgan"
+    title:
+        type: text
+        label: Title line
+        default: "Design engineer"
+    avatar:
+        type: image
+        label: Avatar
+        default: "https://assets.ui.sh/avatars/6.webp?size=160"
+    showAvatar:
+        type: toggle
+        label: Show avatar
+        default: "1"
+    bio:
+        type: textarea
+        label: Short bio
+        rows: 4
+        default: "I design and build things for the web, write about the process, and share what I learn."
+    wordmark:
+        type: text
+        label: Wordmark
+        description: "The small mono site label in the mobile header."
+        default: "alex.dev"
+    connectLabel:
+        type: text
+        label: Connect label
+        default: "Connect"
+    statusLabel:
+        type: text
+        label: Status label
+        default: "Status"
+    status:
+        type: textarea
+        label: Status
+        description: "What you're up to right now."
+        default: "Writing about developer tools and systems thinking."
+    location:
+        type: text
+        label: Location
+        default: "Los Angeles, CA"
+    timezone:
+        type: text
+        label: Timezone
+        description: "An IANA zone like America/Los_Angeles — drives the live local-time readout."
+        default: "America/Los_Angeles"
+    showStatus:
+        type: toggle
+        label: Show status block
+        default: "1"
+    showThemeToggle:
+        type: toggle
+        label: Show theme toggle
+        default: "1"
+    links:
+        type: repeater
+        label: Navigation links
+        source: site.nav_links
+        add_button_label: "Add link"
+        item_label: text
+        sub_fields:
+            text:
+                type: text
+                label: Text
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "/"
+            icon:
+                type: select
+                label: Icon
+                default: "star"
+                options:
+                    home: Home
+                    pencil: Pencil
+                    folder: Folder
+                    user: Person
+                    star: Star
+                    book: Book
+                    terminal: Terminal
+                    heart: Heart
+                    camera: Camera
+                    music: Music
+                    globe: Globe
+                    grid: Grid
+    socials:
+        type: repeater
+        label: Social links
+        source: site.social_links
+        add_button_label: "Add social link"
+        item_label: label
+        sub_fields:
+            label:
+                type: text
+                label: Name
+                default: "GitHub"
+            icon:
+                type: select
+                label: Icon
+                default: "github"
+                options:
+                    github: GitHub
+                    x: X
+                    bluesky: Bluesky
+                    linkedin: LinkedIn
+                    youtube: YouTube
+                    email: Email
+                    rss: RSS
+                    globe: Website
+            url:
+                type: url
+                label: Link
+                default: "https://github.com"
+    utility:
+        type: repeater
+        label: Utility links
+        description: "The small mono links at the very bottom — resume, source, and friends."
+        source: site.utility_links
+        add_button_label: "Add link"
+        item_label: text
+        sub_fields:
+            text:
+                type: text
+                label: Text
+                default: "Resume"
+            url:
+                type: url
+                label: Link
+                default: "#"

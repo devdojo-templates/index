@@ -1,0 +1,5 @@
+# Layout-tab contract for the main layout. The per-page title and
+# description are set where each page uses the layout.
+title: Main layout
+description: The document shell — fonts, styles, the sidebar, and the footer
+fields: {}

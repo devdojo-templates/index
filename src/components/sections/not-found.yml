@@ -1,0 +1,15 @@
+title: Not found
+description: The 404 — pixel digits, a friendly line, and a way home
+fields:
+    message:
+        type: textarea
+        label: Message
+        default: "This page wandered off the map. It might have moved, or it may never have existed at all."
+    linkText:
+        type: text
+        label: Button text
+        default: "Back to home"
+    linkUrl:
+        type: url
+        label: Button link
+        default: "/"

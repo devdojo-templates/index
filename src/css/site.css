@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+/*
+    Index — the whole design system in one file.
+
+    The @theme block below is the ONLY place a real color or font value
+    appears in this template. The tokens become Tailwind utilities
+    (bg-canvas, text-ink, text-muted, border-line, bg-accent, font-display)
+    and the markup never writes a hex. Retune the palette here and the whole
+    site moves with it.
+*/
+
+@theme {
+    /*
+        Surfaces. Canvas is the app ground the sidebar sits on; panel is
+        the raised content card (and the active nav pill); surface is the
+        input plane; shell is the tonal well inside the card (newsletter
+        band, tag chips, code).
+    */
+    --color-canvas: #0e0f11;
+    --color-panel: #121316;
+    --color-surface: #16171a;
+    --color-shell: #1a1b1f;
+
+    /* Type. Two tiers only — soft white for reading, gray for meta. */
+    --color-ink: #f7f8f8;
+    --color-muted: #8a8f98;
+
+    /* The single hairline weight in the design. */
+    --color-line: #26272b;
+
+    /*
+        The indigo. A spice, not a base: links, the active nav icon, the
+        caret, focus rings, and one filled button per page. `accent` is the
+        light text-safe tint; `accent-deep` is the fill, `accent-hover`
+        its pressed/darker state; `accent-soft` is the selection wash.
+    */
+    --color-accent: #848ce0;
+    --color-accent-ink: #ffffff;
+    --color-accent-soft: #1f2140;
+    --color-accent-deep: #616acb;
+    --color-accent-hover: #5560c0;
+
+    --font-display: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* One easing for everything that moves: fast in, long soft settle. */
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+    The paired light theme. The @theme block above holds the dark values —
+    the template's default face — and these overrides repaint every token
+    for light. The same block appears twice on purpose: once for an
+    explicit choice (the toggle stamps data-theme on <html>) and once for
+    a light-OS visitor who hasn't chosen — CSS can't share a rule between
+    a selector and a media query without duplicating it.
+*/
+:root {
+    color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --color-canvas: #f2f3f5;
+    --color-panel: #ffffff;
+    --color-surface: #fafafa;
+    --color-shell: #f0f1f3;
+    --color-ink: #17181a;
+    --color-muted: #5f646d;
+    --color-line: #e4e5e9;
+    --color-accent: #616acb;
+    --color-accent-soft: #e6e8f9;
+    --color-accent-hover: #5560c0;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+        color-scheme: light;
+        --color-canvas: #f2f3f5;
+        --color-panel: #ffffff;
+        --color-surface: #fafafa;
+        --color-shell: #f0f1f3;
+        --color-ink: #17181a;
+        --color-muted: #5f646d;
+        --color-line: #e4e5e9;
+        --color-accent: #616acb;
+        --color-accent-soft: #e6e8f9;
+        --color-accent-hover: #5560c0;
+    }
+}
+
+/*
+    The display scale. Fluid between phone and desktop so headings never
+    need a breakpoint; tight leading so a two-line headline reads as one
+    object. Every heading also carries font-display in the markup.
+*/
+.display-hero {
+    font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
+.display-page {
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.026em;
+}
+
+.display-section {
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+/*
+    Section labels — the small tracked mono caps that head every list
+    ("LATEST ARTICLES", "CONNECT", "STATUS"). The heading text stays
+    normal-cased in the data; the transform is purely visual.
+*/
+.section-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: var(--font-weight-medium);
+}
+
+/*
+    Mono meta — the small typographic device the template leans on for
+    dates, years, tags, and counts. Data wears Geist Mono; prose never
+    does.
+*/
+.meta-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+    The press — the template's shared micro-interaction for small
+    interactive elements: a one-pixel settle on :active, like a key with
+    almost no travel.
+*/
+.press {
+    transition: translate 90ms var(--ease-spring), opacity 150ms var(--ease-spring);
+}
+
+.press:active {
+    translate: 0 1px;
+}
+
+/*
+    The blinking caret that ends the hero greeting — a thin editor caret,
+    steady (visible) when motion is reduced.
+*/
+.cursor-blink {
+    animation: cursor-blink 1.1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/*
+    Reveal-on-scroll. IntersectionObserver in /js/main.js flips .is-visible
+    as each [data-reveal] element enters the viewport. Both gates matter:
+    without JavaScript nothing is ever hidden, and with reduced motion
+    everything resolves fully visible.
+*/
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+        opacity 0.6s var(--ease-spring),
+        translate 0.6s var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-1 { --reveal-delay: 70ms; }
+.reveal-2 { --reveal-delay: 140ms; }
+.reveal-3 { --reveal-delay: 210ms; }
+.reveal-4 { --reveal-delay: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    .cursor-blink {
+        animation: none;
+    }
+
+    .press,
+    .press:active {
+        transition: none;
+        translate: 0 0;
+    }
+}
+
+/*
+    Focus. One visible ring everywhere, in the accent, offset so it reads
+    against the dark ground.
+*/
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+}
+
+/*
+    Prose — post bodies and any rendered HTML the classes can't reach.
+    Width is constrained in the markup (max-w-[70ch]), never here.
+*/
+.prose {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+}
+
+.prose > * + * {
+    margin-top: --spacing(5);
+}
+
+.prose h2,
+.prose h3 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.022em;
+    color: var(--color-ink);
+}
+
+.prose h2 {
+    font-size: var(--text-lg);
+    line-height: 1.35;
+    margin-top: --spacing(12);
+}
+
+.prose h3 {
+    font-size: var(--text-base);
+    line-height: 1.4;
+    margin-top: --spacing(9);
+}
+
+.prose p {
+    text-wrap: pretty;
+}
+
+.prose a {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-color: --alpha(var(--color-accent) / 35%);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.prose a:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+}
+
+.prose strong {
+    font-weight: var(--font-weight-semibold);
+}
+
+.prose ul,
+.prose ol {
+    padding-left: --spacing(5);
+}
+
+.prose ul {
+    list-style-type: disc;
+}
+
+.prose ol {
+    list-style-type: decimal;
+}
+
+.prose li {
+    margin-top: --spacing(2);
+}
+
+.prose li::marker {
+    color: var(--color-muted);
+}
+
+.prose blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: --spacing(5);
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.prose code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-shell);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+}
+
+.prose pre {
+    background: var(--color-shell);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: --spacing(5);
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+.prose pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+.prose img {
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+}
+
+.prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin-block: --spacing(10);
+}
+
+/*
+    Short prose blurbs that live in the mono chrome (the timeline entries)
+    keep .prose's link and emphasis styling but speak Geist Mono at the
+    chrome's small size.
+*/
+.prose-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/*
+    Table of contents — built by /js/main.js from the post's h2 headings,
+    shown floating in the right rail from xl up. The .toc-active class
+    tracks the section currently on screen.
+*/
+.toc-link {
+    color: var(--color-muted);
+}
+
+.toc-link:hover {
+    color: var(--color-ink);
+}
+
+.toc-link.toc-active {
+    color: var(--color-accent);
+}

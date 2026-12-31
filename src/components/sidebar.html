@@ -1,0 +1,116 @@
+<Props
+    name="Alex Morgan"
+    title="Design engineer"
+    avatar="https://assets.ui.sh/avatars/6.webp?size=160"
+    showAvatar="1"
+    bio="I design and build things for the web, write about the process, and share what I learn."
+    wordmark="alex.dev"
+    connectLabel="Connect"
+    statusLabel="Status"
+    status="Writing about developer tools and systems thinking."
+    location="Los Angeles, CA"
+    timezone="America/Los_Angeles"
+    showStatus="1"
+    showThemeToggle="1"
+/>
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-sm lg:hidden">
+    <div class="flex items-center justify-between px-5 py-3">
+        <a href="/" class="inline-flex items-center gap-2.5 font-mono text-base font-medium text-ink sm:text-sm">
+            <span class="h-4 w-[3px] shrink-0 rounded-full bg-accent-deep" aria-hidden="true"></span>
+            {wordmark}
+        </a>
+        <button type="button" class="press relative -mr-2 grid size-10 place-items-center rounded-md text-muted hover:text-ink" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+            <span class="contents" data-menu-icon-open><Icon name="menu" class="size-4"/></span>
+            <span class="hidden" data-menu-icon-close><Icon name="close" class="size-4"/></span>
+        </button>
+    </div>
+
+    <nav class="hidden border-t border-line px-5 py-4" data-menu-panel aria-label="Mobile">
+        <ul role="list" class="flex flex-col gap-1.5">
+            <Foreach site.nav_links="link">
+                <li>
+                    <a href="{link.url}" class="group flex items-center gap-2.5 rounded-xl p-2.5 pl-3 text-[0.8125rem]/5 font-medium text-muted hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/8 aria-[current=page]:text-ink">
+                        <Icon :name="link.icon" class="size-3.5 shrink-0"/>
+                        {link.text}
+                    </a>
+                </li>
+            </Foreach>
+        </ul>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+            <div class="-mx-2 flex items-center gap-1">
+                <Foreach site.social_links="social">
+                    <a href="{social.url}" target="_blank" rel="noopener" aria-label="{social.label}" class="press relative grid size-9 place-items-center text-muted hover:text-ink">
+                        <Icon :name="social.icon" class="size-5"/>
+                        <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true"></span>
+                    </a>
+                </Foreach>
+            </div>
+            <If showThemeToggle>
+                <ThemeToggle/>
+            </If>
+        </div>
+    </nav>
+</header>
+
+<aside class="fixed inset-y-0 left-0 z-30 w-72 flex-col overflow-y-auto p-6 max-lg:hidden lg:flex">
+    <div>
+        <If showAvatar>
+            <img src="{avatar}" alt="{name}" width="160" height="160" class="size-12 rounded-full border border-line bg-shell object-cover">
+        </If>
+        <p class="mt-4 font-display text-[0.8125rem] font-bold tracking-tight">{name}</p>
+        <p class="section-label mt-1 text-muted">{title}</p>
+    </div>
+
+    <p class="mt-4 font-mono text-[0.6875rem]/4.5 text-pretty text-muted">{!! bio !!}</p>
+
+    <nav class="mt-7" aria-label="Main">
+        <ul role="list" class="-mx-2.5 flex flex-col gap-1.5">
+            <Foreach site.nav_links="link">
+                <li>
+                    <a href="{link.url}" class="group press flex items-center gap-2.5 rounded-xl p-1.75 pl-2.5 text-xs/4 font-medium text-muted hover:bg-ink/5 hover:text-ink aria-[current=page]:bg-ink/8 aria-[current=page]:text-ink">
+                        <Icon :name="link.icon" class="size-3 shrink-0"/>
+                        {link.text}
+                    </a>
+                </li>
+            </Foreach>
+        </ul>
+    </nav>
+
+    <div class="mt-auto pt-8">
+        <p class="section-label text-muted">{connectLabel}</p>
+        <div class="-mx-2 mt-2 flex items-center gap-1">
+            <Foreach site.social_links="social">
+                <a href="{social.url}" target="_blank" rel="noopener" aria-label="{social.label}" class="press relative grid size-9 place-items-center text-muted hover:text-ink">
+                    <Icon :name="social.icon" class="size-5"/>
+                    <span class="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2 pointer-fine:hidden" aria-hidden="true"></span>
+                </a>
+            </Foreach>
+        </div>
+
+        <If showStatus>
+            <div class="mt-5 border-t border-line pt-5">
+                <p class="section-label inline-flex items-center gap-2 text-muted"><span class="size-1.5 rounded-full bg-muted/70" aria-hidden="true"></span>{statusLabel}</p>
+                <p class="mt-2.5 font-mono text-[0.6875rem]/4.5 text-pretty text-muted">{status}</p>
+                <p class="mt-3 font-mono text-[0.6875rem]/4.5 text-muted">{location}<br><span data-clock data-timezone="{timezone}"></span></p>
+            </div>
+        </If>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-line pt-5">
+            <div class="flex items-center gap-1 font-mono text-[0.6875rem] text-muted">
+                <Foreach site.utility_links="item">
+                    <If condition="! loop.first">
+                        <span aria-hidden="true" class="px-1 text-line">/</span>
+                    </If>
+                    <If condition="item.external ?? ''">
+                        <a href="{item.url}" target="_blank" rel="noopener" class="hover:text-ink">{item.text}</a>
+                    <Else>
+                        <a href="{item.url}" class="hover:text-ink">{item.text}</a>
+                    </If>
+                </Foreach>
+            </div>
+            <If showThemeToggle>
+                <ThemeToggle/>
+            </If>
+        </div>
+    </div>
+</aside>

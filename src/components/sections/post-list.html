@@ -1,0 +1,27 @@
+<Props
+    heading=""
+/>
+<section class="pb-14 sm:pb-20">
+    <div class="mx-auto w-full max-w-3xl px-6 sm:px-10">
+        <If heading>
+            <h2 class="section-label text-muted" data-reveal>{heading}</h2>
+        </If>
+        <div class="flex flex-col">
+            <Foreach posts="post">
+                <article class="border-t border-line py-6 first:border-t-0 first:pt-0" data-reveal>
+                    <div class="grid gap-1.5 sm:grid-cols-[8.5rem_1fr_auto] sm:gap-6">
+                        <p class="meta-mono pt-0.5 text-muted">{post.dateFormatted}</p>
+                        <div>
+                            <h3 class="font-display text-[0.9375rem] font-medium tracking-tight">
+                                <a href="{post.link}" class="hover:text-accent">{post.title}</a>
+                            </h3>
+                            <p class="mt-1.5 max-w-[46ch] font-mono text-xs/5 text-pretty text-muted">{post.description}</p>
+                            <p class="meta-mono mt-2.5 text-muted/80"><If condition="post.tags ?? ''"><Foreach post.tags="tag">#{tag.name} </Foreach>· </If>{post.readTime}</p>
+                        </div>
+                        <Icon name="arrow-right" class="mt-1 size-4 shrink-0 text-muted/50 max-sm:hidden"/>
+                    </div>
+                </article>
+            </Foreach>
+        </div>
+    </div>
+</section>

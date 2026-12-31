@@ -1,0 +1,53 @@
+<Props
+    title="Index"
+    description="A personal blog and portfolio."
+/>
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+    <script>(function () { try { var t = localStorage.getItem('index-theme'); if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); } else if (t !== 'system') { document.documentElement.setAttribute('data-theme', 'dark'); } } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); } })();</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <Vite src="src/css/site.css" />
+</head>
+<body class="bg-canvas font-sans text-ink" data-instant-navigation>
+    <!--
+        INDEX - direction contract.
+        THESIS: a personal site where the person leads - a dark-first page
+        with a paired light theme, a fixed sidebar that is the whole
+        identity, and an editor's caret as the only ornament. Refuses the
+        centered-hero marketing scaffold.
+        OWN-WORLD: Linear-dark ground (#0e0f11 family), a single muted indigo
+        accent, Geist Mono carrying the display and chrome over a Geist
+        prose body, tracked mono caps as section labels, hairline borders,
+        no shadows, bare icons that brighten on hover.
+        STORY: a visitor reads who this person is in five seconds, then the
+        writing keeps them.
+        FIRST VIEWPORT: floating sidebar card left with a live status block;
+        mono statement headline with a blinking caret; latest articles
+        before the fold.
+        FINISH: unreviewed and undocumented is unfinished; this build ends
+        with the finish review, the verdict, and the design doc.
+    -->
+    <a href="#main" class="sr-only rounded-sm bg-accent-deep px-3 py-2 text-sm font-medium text-accent-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
+
+    <Sidebar/>
+
+    <div class="lg:pl-72">
+        <div class="isolate flex min-h-dvh flex-col bg-panel lg:m-2 lg:min-h-[calc(100dvh-1rem)] lg:rounded-xl lg:border lg:border-line">
+            <main id="main" class="flex-1">
+                <Slot />
+            </main>
+            <Footer/>
+        </div>
+    </div>
+
+    <script src="/js/main.js" defer></script>
+</body>
+</html>

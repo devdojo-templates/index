@@ -1,0 +1,20 @@
+# Layout-tab contract for components/footer.html.
+title: Footer
+description: The slim footer under the content column — copyright note and the pixel-heart sign-off
+fields:
+    note:
+        type: text
+        label: Copyright note
+        default: "© 2026 Alex Morgan. No tracking, no ads — just words."
+    madeWith:
+        type: text
+        label: Sign-off (before the heart)
+        default: "Made with"
+    madeWithRest:
+        type: text
+        label: Sign-off (after the heart)
+        default: "and too much coffee."
+    showHeart:
+        type: toggle
+        label: Show the sign-off
+        default: "1"

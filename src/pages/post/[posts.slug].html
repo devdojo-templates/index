@@ -1,0 +1,13 @@
+{{-- Dynamic page: one URL per entry of src/data/collections/posts.json, matched on `slug` — posts is the entry. Add an entry there to publish; its `content` HTML is the body. --}}
+<LayoutsPost
+    :title="posts.title"
+    :description="posts.description"
+    :dateFormatted="posts.dateFormatted"
+    :readTime="posts.readTime"
+    :tags="posts.tags ?? ''"
+    :entries="entries"
+    :currentSlug="posts.slug">
+
+    {!! posts.content !!}
+
+</LayoutsPost>

@@ -1,0 +1,17 @@
+{
+    "name": "Index",
+    "dialect": "html",
+    "description": "A dark, Linear-sleek personal blog and portfolio — fixed identity sidebar, editorial post lists, a blinking-caret hero, and Geist throughout.",
+    "icon": "🖤",
+    "repo": "https://github.com/devdojo-templates/index",
+    "order": 24,
+    "category": "blog",
+    "theme": "dark",
+    "accent": "#5e6ad2",
+    "pages": [
+        "Home",
+        "Blog",
+        "Projects",
+        "About"
+    ]
+}

@@ -1,0 +1,47 @@
+title: Projects
+description: The projects collection in a two-column editorial grid — pixel icon, mono year, description, and links
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Projects"
+    intro:
+        type: textarea
+        label: Intro
+        description: "Optional line under the heading — leave empty to skip."
+        default: ""
+    projects:
+        type: repeater
+        label: Projects
+        add_button_label: "Add project"
+        item_label: name
+        sub_fields:
+            name:
+                type: text
+                label: Name
+                default: "new-project"
+            year:
+                type: text
+                label: Year
+                default: "2026"
+            description:
+                type: textarea
+                label: Description
+                default: "What this project does."
+            url:
+                type: url
+                label: Primary link
+                default: "https://github.com"
+            urlLabel:
+                type: text
+                label: Primary link label
+                default: "Source"
+            demo:
+                type: url
+                label: Second link
+                description: "Optional — leave empty to hide."
+                default: ""
+            demoLabel:
+                type: text
+                label: Second link label
+                default: "Demo"

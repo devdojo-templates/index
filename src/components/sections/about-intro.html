@@ -1,0 +1,16 @@
+<Props
+    image="/images/workspace.jpg"
+    imageAlt="Alex's desk at night"
+    showImage="1"
+    content="<p>Hey — Alex here. I'm a design engineer: I own our design system by day and sweat the pixels it ships. By night I make small tools, type experiments, and this site.</p><p>The short history: view-source kid, a detour through freelance gigs that had nothing to do with software, then a decade of product work — junior to senior to the design-systems seat I'm in now. The blog started as notes between those steps and never stopped.</p><p>I started writing here because I kept solving the same problems twice. Now the blog is the first place I look things up — and if my notes help someone else along the way, even better.</p><p>The best way to reach me is <a href='mailto:hi@example.com'>email</a>. I read everything, even if I am slow to reply.</p>"
+/>
+<section class="py-4 sm:py-6">
+    <div class="mx-auto w-full max-w-3xl px-6 sm:px-10">
+        <div class="grid gap-8 sm:grid-cols-[1fr_10rem] sm:gap-10" data-reveal>
+            <div class="prose max-w-[70ch]">{!! content !!}</div>
+            <If showImage>
+                <img src="{image}" alt="{imageAlt}" width="320" height="320" class="order-first size-28 rounded-2xl border border-line bg-shell object-cover sm:order-none sm:size-40">
+            </If>
+        </div>
+    </div>
+</section>

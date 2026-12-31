@@ -1,0 +1,17 @@
+<Props
+    message="This page wandered off the map. It might have moved, or it may never have existed at all."
+    linkText="Back to home"
+    linkUrl="/"
+/>
+<section class="py-24 sm:py-32">
+    <div class="mx-auto w-full max-w-3xl px-6 sm:px-10">
+        <p class="font-mono text-[clamp(4rem,10vw,7rem)] font-medium tracking-tight text-ink" data-reveal>404<span class="cursor-blink ml-2 inline-block h-[0.72em] w-[5px] rounded-full bg-accent-deep" aria-hidden="true"></span></p>
+        <p class="reveal-1 mt-6 max-w-[52ch] font-mono text-[0.8125rem]/5 text-pretty text-muted" data-reveal>{message}</p>
+        <div class="reveal-2 mt-8" data-reveal>
+            <a href="{linkUrl}" class="press inline-flex items-center gap-2 rounded-lg bg-accent-deep px-4 py-2.5 text-base font-semibold text-accent-ink hover:bg-accent-hover sm:text-sm">
+                <Icon name="arrow-right" class="size-4 shrink-0 rotate-180"/>
+                {linkText}
+            </a>
+        </div>
+    </div>
+</section>

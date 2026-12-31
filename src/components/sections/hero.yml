@@ -1,0 +1,29 @@
+title: Hero
+description: The opening statement — mono eyebrow, display line with the blinking caret, and the browse link
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        description: "The small caps label above the headline — leave empty to hide."
+        default: "Welcome"
+    greeting:
+        type: text
+        label: Headline
+        default: "Building with clarity. Shipping with intent."
+    tagline:
+        type: textarea
+        label: Tagline
+        default: "Thoughts on engineering, design systems, developer experience, and the craft of building software that lasts."
+    showCursor:
+        type: toggle
+        label: Blinking caret
+        default: "1"
+    browseText:
+        type: text
+        label: Link text
+        description: "The caps link under the tagline — leave empty to hide."
+        default: "Browse articles"
+    browseLink:
+        type: url
+        label: Link
+        default: "/blog"

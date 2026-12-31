@@ -1,0 +1,5 @@
+# Column types for timeline.json — content is richtext so entries can
+# carry inline links, like the reference rows on the home page.
+fields:
+    years: { type: text }
+    content: { type: richtext }

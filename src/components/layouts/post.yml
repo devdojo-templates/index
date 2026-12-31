@@ -1,0 +1,18 @@
+# Layout-tab contract for the post layout — the shared chrome around every
+# blog post: back link, mono meta row, title, tags, the article body, the
+# keep-reading list, and the floating table of contents.
+title: Post layout
+description: The shared chrome for a blog post — meta row, title, tag chips, prose body, contents rail, keep-reading list
+fields:
+    backText:
+        type: text
+        label: Breadcrumb label
+        default: "Blog"
+    backLink:
+        type: url
+        label: Breadcrumb link
+        default: "/blog"
+    keepReadingHeading:
+        type: text
+        label: Keep-reading heading
+        default: "Keep reading"

@@ -1,0 +1,18 @@
+title: Also into
+description: The off-the-clock list — little pixel-button chips from site.interests
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Also into"
+    items:
+        type: repeater
+        label: Interests
+        source: site.interests
+        add_button_label: "Add interest"
+        item_label: name
+        sub_fields:
+            name:
+                type: text
+                label: Interest
+                default: "a new hobby"

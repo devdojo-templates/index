@@ -1,0 +1,28 @@
+title: Newsletter
+description: The subscribe well — sprout icon, heading, email form with the big pixel button, and the no-spam note
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Get new posts in your inbox"
+    body:
+        type: textarea
+        label: Body
+        default: "One email when something new goes up. Usually once or twice a month, written like a note to a friend."
+    placeholder:
+        type: text
+        label: Input placeholder
+        default: "you@example.com"
+    buttonText:
+        type: text
+        label: Button text
+        default: "Subscribe"
+    action:
+        type: url
+        label: Form action URL
+        description: "Point this at your newsletter service's form endpoint."
+        default: "#"
+    note:
+        type: text
+        label: Small note
+        default: "No spam, unsubscribe anytime."

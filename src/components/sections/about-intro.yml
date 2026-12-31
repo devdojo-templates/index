@@ -1,0 +1,19 @@
+title: About intro
+description: The portrait and the story — rich text beside the pixel portrait
+fields:
+    image:
+        type: image
+        label: Portrait
+        default: "/images/workspace.jpg"
+    imageAlt:
+        type: text
+        label: Portrait alt text
+        default: "Alex's desk at night"
+    showImage:
+        type: toggle
+        label: Show portrait
+        default: "1"
+    content:
+        type: richtext
+        label: Story
+        default: "<p>Hey — Alex here. I'm a design engineer: I own our design system by day and sweat the pixels it ships. By night I make small tools, type experiments, and this site.</p><p>The short history: view-source kid, a detour through freelance gigs that had nothing to do with software, then a decade of product work — junior to senior to the design-systems seat I'm in now. The blog started as notes between those steps and never stopped.</p><p>I started writing here because I kept solving the same problems twice. Now the blog is the first place I look things up — and if my notes help someone else along the way, even better.</p><p>The best way to reach me is <a href='mailto:hi@example.com'>email</a>. I read everything, even if I am slow to reply.</p>"

@@ -1,0 +1,12 @@
+title: Page header
+description: The page title and optional description that open the inner pages
+fields:
+    title:
+        type: text
+        label: Title
+        default: "Page title"
+    description:
+        type: textarea
+        label: Description
+        description: "Optional — leave empty to skip."
+        default: ""

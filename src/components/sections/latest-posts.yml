@@ -1,0 +1,49 @@
+title: Latest posts
+description: The four newest posts from the posts collection, as editorial rows with mono dates and tag chips
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Latest articles"
+    allPostsText:
+        type: text
+        label: All-posts link text
+        default: "All posts"
+    allPostsLink:
+        type: url
+        label: All-posts link
+        default: "/blog"
+    posts:
+        type: repeater
+        label: Posts
+        add_button_label: "Add post"
+        item_label: title
+        sub_fields:
+            title:
+                type: text
+                label: Title
+                default: "A new post"
+            slug:
+                type: text
+                label: Slug
+                default: "a-new-post"
+            description:
+                type: textarea
+                label: Description
+                default: "What this post is about."
+            dateFormatted:
+                type: text
+                label: Date
+                default: "January 1, 2026"
+            readTime:
+                type: text
+                label: Read time
+                default: "5 min read"
+            link:
+                type: url
+                label: Link
+                default: "/post/a-new-post"
+            content:
+                type: richtext
+                label: Body
+                default: "<p>Write the post here.</p>"

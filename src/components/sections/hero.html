@@ -1,0 +1,25 @@
+<Props
+    eyebrow="Welcome"
+    greeting="Building with clarity. Shipping with intent."
+    tagline="Thoughts on engineering, design systems, developer experience, and the craft of building software that lasts."
+    showCursor="1"
+    browseText="Browse articles"
+    browseLink="/blog"
+/>
+<section class="pt-14 pb-4 sm:pt-20">
+    <div class="mx-auto w-full max-w-3xl px-6 sm:px-10">
+        <If eyebrow>
+            <p class="section-label text-muted" data-reveal>{eyebrow}</p>
+        </If>
+        <h1 class="display-hero reveal-1 mt-5 max-w-[24ch] font-display font-medium text-balance" data-reveal>{greeting}<If showCursor><span class="cursor-blink ml-2 inline-block h-[0.72em] w-[3px] translate-y-[0.08em] rounded-full bg-accent-deep" aria-hidden="true"></span></If></h1>
+        <p class="reveal-2 mt-5 max-w-[52ch] font-mono text-[0.8125rem]/5 text-pretty text-muted" data-reveal>{tagline}</p>
+        <If browseText>
+            <div class="reveal-3 mt-7" data-reveal>
+                <a href="{browseLink}" class="group section-label inline-flex items-center gap-2 text-accent hover:text-ink">
+                    {browseText}
+                    <Icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"/>
+                </a>
+            </div>
+        </If>
+    </div>
+</section>

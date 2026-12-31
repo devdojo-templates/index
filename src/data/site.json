@@ -1,0 +1,79 @@
+{
+    "name": "Alex Morgan",
+    "nav_links": [
+        {
+            "text": "Home",
+            "url": "/",
+            "icon": "home"
+        },
+        {
+            "text": "Blog",
+            "url": "/blog",
+            "icon": "pencil"
+        },
+        {
+            "text": "Projects",
+            "url": "/projects",
+            "icon": "folder"
+        },
+        {
+            "text": "About",
+            "url": "/about",
+            "icon": "user"
+        }
+    ],
+    "social_links": [
+        {
+            "label": "GitHub",
+            "icon": "github",
+            "url": "https://github.com"
+        },
+        {
+            "label": "Bluesky",
+            "icon": "bluesky",
+            "url": "https://bsky.app"
+        },
+        {
+            "label": "YouTube",
+            "icon": "youtube",
+            "url": "https://youtube.com"
+        },
+        {
+            "label": "Email",
+            "icon": "email",
+            "url": "mailto:hi@example.com"
+        }
+    ],
+    "utility_links": [
+        {
+            "text": "Resume",
+            "url": "#",
+            "external": "0"
+        },
+        {
+            "text": "Source",
+            "url": "https://github.com",
+            "external": "1"
+        }
+    ],
+    "interests": [
+        {
+            "name": "typography"
+        },
+        {
+            "name": "mechanical keyboards"
+        },
+        {
+            "name": "film photography"
+        },
+        {
+            "name": "trail running"
+        },
+        {
+            "name": "synthesizers"
+        },
+        {
+            "name": "coffee, obviously"
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+title: Timeline
+description: The story so far — mono year ranges beside short chapters, from the timeline collection
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "A brief timeline"
+    timeline:
+        type: repeater
+        label: Timeline entries
+        add_button_label: "Add chapter"
+        item_label: years
+        sub_fields:
+            years:
+                type: text
+                label: Years
+                default: "2026–now"
+            content:
+                type: richtext
+                label: Chapter
+                default: "<p>What happened in this chapter.</p>"
